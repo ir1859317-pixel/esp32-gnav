@@ -12,8 +12,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -169,17 +167,6 @@ fun DashboardMapScreen() {
     var lastCoord by remember { mutableStateOf("Menunggu sinyal GPS...") }
     val locationHelper = remember { LocationHelper(context) }
 
-    val presets = listOf(
-        NavGuidance("LURUS", "500 m", "Terus lurus ikuti jalan"),
-        NavGuidance("KANAN", "100 m", "Dalam 100 m belok kanan"),
-        NavGuidance("KIRI", "50 m", "Dalam 50 m belok kiri"),
-        NavGuidance("SERONG_KANAN", "150 m", "Tetap di jalur kanan"),
-        NavGuidance("SERONG_KIRI", "200 m", "Ambil jalur kiri"),
-        NavGuidance("PUTAR", "80 m", "Dalam 80 m putar balik"),
-        NavGuidance("BUNDARAN", "120 m", "Di bundaran, ambil pintu keluar ke-2"),
-        NavGuidance("TUJUAN", "0 m", "Anda telah sampai di tujuan")
-    )
-
     fun startStreaming() {
         isStreaming = true
         lastCoord = "Mencari lokasi..."
@@ -238,11 +225,11 @@ fun DashboardMapScreen() {
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.weight(1f))
 
         Box(
             modifier = Modifier
-                .size(210.dp)
+                .size(220.dp)
                 .clip(CircleShape)
                 .background(Color(0xFF1A1A1F))
                 .border(3.dp, if (isStreaming) Color(0xFF3B82F6) else Color(0xFF2E2E36), CircleShape),
@@ -254,40 +241,23 @@ fun DashboardMapScreen() {
             ) {
                 Text(
                     guidance.distanceText,
-                    fontSize = 26.sp,
+                    fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFFFACC15)
                 )
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     guidance.instruction,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     color = Color.White,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(lastCoord, fontSize = 10.sp, color = Color.Gray)
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(lastCoord, fontSize = 11.sp, color = Color.Gray)
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Text("Tes Aba-aba Ala Google Maps", fontSize = 12.sp, color = Color.Gray)
-        Spacer(modifier = Modifier.height(10.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(presets) { item ->
-                FilterChip(
-                    selected = guidance.direction == item.direction,
-                    onClick = {
-                        NavState.currentGuidance.value = item
-                        NavState.streamer?.sendNavigationInstruction(item)
-                    },
-                    label = { Text(item.direction.replace("_", " "), fontSize = 11.sp) }
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = {
